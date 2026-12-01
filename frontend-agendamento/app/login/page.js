@@ -41,7 +41,12 @@ export default function Login() {
 
         alert("Bem-vindo, " + dados.usuario.nome + "!");
 
-        window.location.href = "/agendamento";
+        if (dados.usuario.tipo === "BARBEIRO") {
+          window.location.href = "/painel-barbeiro";
+        } else {
+          window.location.href = "/agendamento";
+        }
+
       } else {
         alert(dados.mensagem);
       }

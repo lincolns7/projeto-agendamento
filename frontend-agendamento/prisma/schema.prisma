@@ -13,8 +13,11 @@ model Usuario {
   nome         String
   email        String        @unique
   senhaHash    String
-  agendamentos Agendamento[]
+  tipo         String        @default("CLIENTE")
   criadoEm     DateTime      @default(now())
+
+  agendamentos Agendamento[] @relation("ClienteAgendamentos")
+  comoBarbeiro Agendamento[] @relation("BarbeiroAgendamentos")
 }
 
 model Categoria {
@@ -30,21 +33,23 @@ model Servico {
   preco        Float
   status       Boolean       @default(true)
   categoriaId  Int
-  agendamentos Agendamento[]
   criadoEm     DateTime      @default(now())
 
-  categoria Categoria @relation(fields: [categoriaId], references: [id])
+  agendamentos Agendamento[]
+  categoria    Categoria     @relation(fields: [categoriaId], references: [id])
 }
 
 model Agendamento {
-  id        Int      @id @default(autoincrement())
-  usuarioId Int
-  servicoId Int
-  data      DateTime @db.Date
-  horario   String
-  status    String   @default("PENDENTE")
-  criadoEm  DateTime @default(now())
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int
+  servicoId  Int
+  barbeiroId Int?
+  data       DateTime @db.Date
+  horario    String
+  status     String   @default("PENDENTE")
+  criadoEm   DateTime @default(now())
 
-  usuario Usuario @relation(fields: [usuarioId], references: [id])
-  servico Servico @relation(fields: [servicoId], references: [id])
+  servico   Servico  @relation(fields: [servicoId], references: [id])
+  usuario   Usuario  @relation("ClienteAgendamentos", fields: [usuarioId], references: [id])
+  barbeiro  Usuario? @relation("BarbeiroAgendamentos", fields: [barbeiroId], references: [id])
 }

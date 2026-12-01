@@ -1,0 +1,69 @@
+
+.container {
+    min-height: 100vh;
+    background: #101b16;
+    color: white;
+    padding: 40px 20px;
+  }
+  
+  .conteudo {
+    max-width: 850px;
+    margin: auto;
+  }
+  
+  .voltar {
+    display: inline-block;
+    color: #a5d6b5;
+    text-decoration: none;
+    margin-bottom: 25px;
+  }
+  
+  .container h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  
+  .descricao {
+    color: #cccccc;
+    margin-bottom: 25px;
+  }
+  
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .card {
+    background: #1b2b22;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #405447;
+  }
+  
+  .card h3 {
+    color: #a5d6b5;
+    margin-bottom: 12px;
+  }
+  
+  .card p {
+    margin: 8px 0;
+  }
+  
+  .botao {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #285c3d;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  
+  .vazio {
+    background: #1b2b22;
+    padding: 20px;
+    border-radius: 10px;
+    color: #cccccc;
+  }
+  

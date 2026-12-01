@@ -40,7 +40,10 @@ export async function POST(request) {
     }
 
     const token = jwt.sign(
-      { id: usuario.id },
+      {
+        id: usuario.id,
+        tipo: usuario.tipo
+      },
       process.env.JWT_SECRET,
       { expiresIn: "1d" }
     );
@@ -51,7 +54,8 @@ export async function POST(request) {
       usuario: {
         id: usuario.id,
         nome: usuario.nome,
-        email: usuario.email
+        email: usuario.email,
+        tipo: usuario.tipo
       }
     });
 

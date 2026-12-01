@@ -27,7 +27,7 @@ export default function Home() {
 
     setLogado(false);
     setNome("");
-    
+
     alert("Você saiu da sua conta!");
   }
 
@@ -40,17 +40,20 @@ export default function Home() {
           <a href="/agendamento">Agendar</a>
 
           {logado ? (
-            <>
-              <a href="/meus-agendamentos">Meus Agendamentos</a>
-              <span>Olá, {nome}!</span>
-              <button onClick={sair}>Sair</button>
-            </>
-          ) : (
-            <>
-              <a href="/login">Entrar</a>
-              <a href="/cadastro">Cadastrar</a>
-            </>
-          )}
+  <>
+    <a href="/meus-agendamentos">Meus Agendamentos</a>
+    <span>Olá, {nome}!</span>
+    <button onClick={sair}>Sair</button>
+  </>
+) : (
+  <>
+    <a href="/login">Entrar</a>
+    <a href="/cadastro">Cadastrar</a>
+    <a href="/login-barbeiro">Entrar como barbeiro</a>
+  </>
+)}
+
+          
         </nav>
       </header>
 
@@ -62,6 +65,8 @@ export default function Home() {
         <a href="/agendamento" className={styles.botao}>
           Agendar horário
         </a>
+
+        
       </main>
     </div>
   );

@@ -6,11 +6,36 @@ export async function POST(request) {
   try {
     const dados = await request.json();
 
-    const { nome, email, senha } = dados;
+    const nome = dados.nome?.trim();
+    const email = dados.email?.trim().toLowerCase();
+    const senha = dados.senha;
 
     if (!nome || !email || !senha) {
       return Response.json(
         { mensagem: "Preencha todos os campos" },
+        { status: 400 }
+      );
+    }
+
+    if (nome.length < 3) {
+      return Response.json(
+        { mensagem: "O nome deve ter pelo menos 3 caracteres" },
+        { status: 400 }
+      );
+    }
+
+    const formatoEmail = /^[A-Za-z][A-Za-z0-9._%+-]*@[A-Za-z][A-Za-z0-9.-]*\.com(\.br)?$/i;
+
+    if (!formatoEmail.test(email)) {
+      return Response.json(
+        { mensagem: "Digite um e-mail válido. Exemplo: nome@gmail.com" },
+        { status: 400 }
+      );
+    }
+
+    if (senha.length < 6) {
+      return Response.json(
+        { mensagem: "A senha deve ter pelo menos 6 caracteres" },
         { status: 400 }
       );
     }
@@ -46,9 +71,9 @@ export async function POST(request) {
     }, { status: 201 });
 
   } catch (error) {
-    return Response.json({
-      mensagem: "Erro ao cadastrar usuário",
-      erro: error.message
-    }, { status: 500 });
+    return Response.json(
+      { mensagem: "Erro ao cadastrar usuário" },
+      { status: 500 }
+    );
   }
 }

@@ -114,7 +114,7 @@ export default function MeusAgendamentos() {
 
                 <p>Status: {item.status}</p>
 
-                {item.status !== "CANCELADO" && (
+                {item.status !== "CANCELADO" && item.status !== "CONCLUIDO" && (
                   <button onClick={() => cancelar(item.id)}>
                     Cancelar agendamento
                   </button>

@@ -3,15 +3,17 @@
   min-height: 100vh;
   background-color: #111;
   color: white;
-  padding: 40px;
+  padding: 30px 40px;
   font-family: Arial, sans-serif;
 }
+
+/* CABEÇALHO */
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 80px;
+  gap: 20px;
 }
 
 .logo {
@@ -20,39 +22,232 @@
   color: #d4a44c;
 }
 
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
 .menu a {
   color: white;
   text-decoration: none;
-  margin-left: 25px;
+  font-size: 15px;
 }
+
+.menu a:hover {
+  color: #d4a44c;
+}
+
+.menu span {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.menu button {
+  background-color: #d4a44c;
+  color: #111;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* APRESENTAÇÃO */
 
 .conteudo {
   text-align: center;
-  margin-top: 100px;
+  max-width: 750px;
+  margin: 110px auto 100px;
 }
 
 .conteudo h1 {
   font-size: 48px;
   margin-bottom: 20px;
+  color: #d4a44c;
 }
 
 .conteudo p {
   color: #aaa;
   font-size: 18px;
+  line-height: 1.6;
   margin-bottom: 35px;
 }
 
-.botao {
-  background-color: #d4a44c;
-  color: #111;
-  padding: 15px 30px;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  cursor: pointer;
-  text-decoration: none;
+/* BOTÕES */
+
+.botoes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
 }
 
-.botao:hover {
+.botaoPrincipal,
+.botaoSecundario,
+.botaoTerciario {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.botaoPrincipal {
+  background-color: #d4a44c;
+  color: #111;
+}
+
+.botaoPrincipal:hover {
   background-color: #bd8c35;
+}
+
+.botaoSecundario {
+  border: 1px solid #d4a44c;
+  color: #d4a44c;
+}
+
+.botaoSecundario:hover {
+  background-color: #d4a44c;
+  color: #111;
+}
+
+.botaoTerciario {
+  border: 1px solid #555;
+  color: white;
+}
+
+.botaoTerciario:hover {
+  border-color: #d4a44c;
+  color: #d4a44c;
+}
+
+/* BENEFÍCIOS */
+
+.beneficios {
+  max-width: 1000px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.beneficios h2 {
+  font-size: 25px;
+  margin-bottom: 35px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background-color: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 25px 20px;
+}
+
+.card h3 {
+  color: #d4a44c;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* RODAPÉ */
+
+.footer {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding: 25px 10px;
+  color: #777;
+  font-size: 13px;
+}
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 22px 18px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .logo {
+    font-size: 27px;
+  }
+
+  .menu {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .menu a {
+    font-size: 14px;
+  }
+
+  .menu span {
+    width: 100%;
+    text-align: center;
+  }
+
+  .conteudo {
+    margin: 80px auto;
+  }
+
+  .conteudo h1 {
+    font-size: 34px;
+  }
+
+  .conteudo p {
+    font-size: 16px;
+  }
+
+  .botoes {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .botaoPrincipal,
+  .botaoSecundario,
+  .botaoTerciario {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+
+  .beneficios h2 {
+    font-size: 22px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px 18px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+  .conteudo h1 {
+    font-size: 29px;
+  }
+
+  .menu {
+    gap: 12px;
+  }
 }

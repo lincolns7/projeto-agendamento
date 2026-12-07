@@ -14,12 +14,14 @@
 
 .formularioContainer {
   width: 100%;
-  max-width: none;
+  max-width: 750px;
+  margin: 0 auto;
   box-sizing: border-box;
   background-color: #1b2b22;
   padding: 40px;
   border: 1px solid #344b3c;
   border-radius: 12px;
+  min-width: 0;
 }
 
 .voltar {
@@ -48,6 +50,9 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .formulario label {
@@ -58,14 +63,27 @@
 
 .formulario input,
 .formulario select {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   padding: 14px;
   border: 1px solid #64776a;
   border-radius: 6px;
   background-color: #f5f5f5;
   color: #222222;
-  font-size: 15px;
+  font-size: 16px;
+}
+
+.formulario input[type="date"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
 }
 
 .formulario input:focus,
@@ -76,6 +94,8 @@
 
 .formulario button {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 15px;
   margin-top: 20px;
   background-color: #d4a44c;
@@ -105,16 +125,35 @@
   text-align: center;
 }
 
+/* CELULARES */
+
 @media (max-width: 600px) {
   .container {
     padding: 15px;
   }
 
   .formularioContainer {
-    padding: 25px 20px;
+    width: 100%;
+    padding: 25px 16px;
   }
 
   .formularioContainer h1 {
     font-size: 27px;
+  }
+
+  .formulario input,
+  .formulario select {
+    font-size: 16px;
+  }
+
+  .formulario input[type="date"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .formulario button {
+    font-size: 15px;
   }
 }
